@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>MQTT WebSocket Demo</title>
+</head>
+<body>
+  <h2>MQTT Messages</h2>
+  <ul id="messages"></ul>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script>
+    // Kết nối WebSocket
+    const client = mqtt.connect("ws://localhost:9001");
+
+    client.on("connect", () => {
+      console.log("✅ Connected via WebSocket");
+      client.subscribe("bondy/notify");
+    });
+
+    client.on("message", (topic, message) => {
+      const li = document.createElement("li");
+      li.innerText = `[${topic}] ${message.toString()}`;
+      document.getElementById("messages").appendChild(li);
+    });
+  </script>
+</body>
+</html>
